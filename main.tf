@@ -23,3 +23,16 @@ resource "aws_s3_bucket" "my_bucket" {
   bucket = var.bucket_name
 
 }
+
+resource "aws_s3_object" "my_file" {
+  bucket = aws_s3_bucket.my_bucket.id
+  key    = "uploads/test.txt"
+  source = "test.txt"
+}
+
+resource "aws_s3_object" "other_file" {
+  bucket     = aws_s3_bucket.my_bucket.id
+  key        = "uploads/other.txt"
+  source     = "test.txt"
+  depends_on = [aws_s3_object.my_file]
+}
