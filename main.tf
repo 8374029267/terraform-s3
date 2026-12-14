@@ -36,3 +36,19 @@ resource "aws_s3_object" "other_file" {
   source     = "test.txt"
   depends_on = [aws_s3_object.my_file]
 }
+
+# this is meta arguments-COUNT
+# resource "aws_s3_object" "count_files" {
+#   count = 5
+#   bucket = aws_s3_bucket.my_bucket.id
+#   key = "count/file-${count.index}.txt"
+#   content = "This is file number ${count.index}"
+  
+# }
+# this is another meta argument-for_each
+resource "aws_s3_object" "named_files" {
+  for_each = toset(["raw","clean","final"])
+  bucket = aws_s3_bucket.my_bucket.id
+  key = "data/${each.key}.txt"
+  content = "This is the ${each.key} file"
+}

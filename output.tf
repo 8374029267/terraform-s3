@@ -10,3 +10,8 @@ output "bucket_arn" {
 output "file_key" {
   value = aws_s3_object.my_file.key
 }
+
+# output "count_files" {
+#   value = aws_s3_object.count_files[*].key
+  
+# }
