@@ -52,3 +52,22 @@ resource "aws_s3_object" "named_files" {
   key = "data/${each.key}.txt"
   content = "This is the ${each.key} file"
 }
+#local block
+locals {
+  project_name ="data-pipeline"
+  stages=["raw","clean","final"]
+}
+#using the locals
+resource "aws_s3_object" "stage_files" {
+  for_each = toset(local.stages)
+  bucket = aws_s3_bucket.my_bucket.id
+  key = "${local.project_name}/${each.key}.txt"
+  content = "Stage:${each.key}"
+  
+}
+
+data "aws_s3_object" "existing" {
+  bucket = aws_s3_bucket.my_bucket.id
+  key = "data-pipeline/raw.txt"
+  depends_on = [ aws_s3_object.stage_files ]
+}

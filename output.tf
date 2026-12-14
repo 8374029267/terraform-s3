@@ -15,3 +15,7 @@ output "file_key" {
 #   value = aws_s3_object.count_files[*].key
   
 # }
+output "bucket_arn_from_data" {
+  value = data.aws_s3_object.existing.arn
+  
+}
